@@ -105,6 +105,7 @@ const today = () => new Date().toISOString().slice(0,10);
 /* ---------- catalog (defaults + admin overrides) ---------- */
 let CAT = store.get("lt_catalog", null);
 if(!CAT || CAT.v!==2) CAT = {v:2, tours:clone(TOURS_DEFAULT), bikes:clone(BIKES_DEFAULT), cars:clone(CARS_DEFAULT)};
+if(CAT.tours) TOURS_DEFAULT.forEach(d=>{ if(!CAT.tours.some(t=>t.id===d.id)) CAT.tours.push(clone(d)); });
 const saveCat = () => store.set("lt_catalog", CAT);
 const tourById = id => CAT.tours.find(t=>t.id===id);
 const vehById = (kind,id) => (kind==="bike"?CAT.bikes:CAT.cars).find(v=>v.id===id);
@@ -285,12 +286,12 @@ function renderTours(){
   const ch=$("#chips");
   ch.innerHTML = [{id:"all",name:"All tours"},...CATEGORIES].map(c=>`<button class="chip ${c.id===curCat?"on":""}" data-c="${c.id}">${esc(c.name)}</button>`).join("");
   $$(".chip",ch).forEach(b=>b.onclick=()=>{curCat=b.dataset.c; renderTours();});
-  const list = CAT.tours.filter(t=>curCat==="all"||t.cat===curCat);
+  const list = CAT.tours.filter(t=>curCat==="all"?!String(t.cat).startsWith("ferry_"):t.cat===curCat);
   $("#tourGrid").innerHTML = list.map(tourCard).join("");
   $$("#tourGrid .card").forEach(wireCard);
 }
 function renderHome(){
-  const pick = {sea:"pp-1",mangrove:"sup-kayak-012",sightseeing:"loc-lighthouse-0",fishing:"loc-kohma-0",jungle:"w-np-aerial",elephant:"sup-ele-010",adventure:"atvB",cooking:"sup-cook-000"};
+  const pick = {sea:"pp-1",mangrove:"sup-kayak-012",ferry_bh:"w-oldtown-pier",ferry_pp:"loc-ngai-1",ferry_kr:"phiphi",sightseeing:"loc-lighthouse-0",fishing:"loc-kohma-0",jungle:"w-np-aerial",elephant:"sup-ele-010",adventure:"atvB",cooking:"sup-cook-000"};
   $("#cats").innerHTML = CATEGORIES.map(c=>{ const n=CAT.tours.filter(t=>t.cat===c.id).length;
     return `<button class="cat" data-c="${c.id}"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/onestop-lanta/onestop-img@df8a5ab/img/os-${pick[c.id]}.jpg" alt=""><span>${esc(c.name)}<small>${n} option${n!==1?"s":""}</small></span></button>`;}).join("");
   $$("#cats .cat").forEach(b=>b.onclick=()=>{curCat=b.dataset.c; location.hash="tours"; });
