@@ -294,6 +294,8 @@ function renderHome(){
   const pick = {sea:"pp-1",mangrove:"sup-kayak-012",ferry_bh:"w-oldtown-pier",ferry_pp:"loc-ngai-1",ferry_kr:"pboat",sightseeing:"loc-lighthouse-0",fishing:"loc-kohma-0",jungle:"w-np-aerial",elephant:"sup-ele-010",adventure:"atvB",cooking:"sup-cook-000"};
   $("#cats").innerHTML = CATEGORIES.map(c=>{ const n=CAT.tours.filter(t=>t.cat===c.id).length;
     return `<button class="cat" data-c="${c.id}"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/onestop-lanta/onestop-img@df8a5ab/img/os-${pick[c.id]}.jpg" alt=""><span>${esc(c.name)}<small>${n} option${n!==1?"s":""}</small></span></button>`;}).join("");
+  const FERRY_TILE={ferry_bh:"https://storage.googleapis.com/bundhayaspeedboat-v2-uploads/uploads/1784538168337-943854468.jpg",ferry_pp:"https://www.phuketferry.com/upload/images/2512/693c40b12f47b.jpg",ferry_kr:"https://www.aonangtravel.co.th/photos/da62362d76088900dd8c2dafb39b6a15.jpg"};
+  $$("#cats .cat").forEach(b=>{const u=FERRY_TILE[b.dataset.c]; if(u){const im=b.querySelector("img"); if(im) im.src=u;}});
   $$("#cats .cat").forEach(b=>b.onclick=()=>{curCat=b.dataset.c; location.hash="tours"; });
   $("#popular").innerHTML = CAT.tours.filter(t=>t.popular).slice(0,6).map(tourCard).join("");
   $$("#popular .card").forEach(wireCard);

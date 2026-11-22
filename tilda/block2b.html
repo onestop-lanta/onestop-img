@@ -46,7 +46,7 @@ F.forEach(function(t){TOURS_DEFAULT.push(t);});
         GEN="https://storage.googleapis.com/bundhayaspeedboat-v2-uploads/hero/hero-pexels-1139041.jpg";
   TOURS_DEFAULT.forEach(t=>{
     if(/^ft_bh_/.test(t.id)){ t.img=BH1; t.gallery=[BH2]; }
-    else if(/^ft_pp_/.test(t.id)){ t.img=GEN; t.gallery=[]; }
+    else if(/^ft_pp_/.test(t.id)){ t.img="https://www.phuketferry.com/upload/images/2512/693c40b12f47b.jpg"; t.gallery=[]; }
     else if(/^ft_kr_/.test(t.id)){ t.img="https://www.aonangtravel.co.th/photos/da62362d76088900dd8c2dafb39b6a15.jpg"; t.gallery=["https://www.aonangtravel.co.th/photos/a2910f54c9f419de8768f687640f5222.png"]; }
   });
 })();
